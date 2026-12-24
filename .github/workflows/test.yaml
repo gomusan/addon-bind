@@ -1,0 +1,36 @@
+name: Test
+
+# Non-regression tests: build the add-on image for amd64 and run it the way
+# users do (default configuration, then a hand-written secondary zone).
+# This workflow never publishes anything.
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test bind image
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7.0.0
+        with:
+          persist-credentials: false
+
+      - name: Install dig
+        run: sudo apt-get update && sudo apt-get install -y dnsutils
+
+      - name: Build image
+        run: docker buildx build --load --platform linux/amd64 -t addon-bind:test ./bind
+
+      - name: Run tests
+        run: bash tests/run-tests.sh addon-bind:test
