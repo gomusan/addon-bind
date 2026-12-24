@@ -1,0 +1,10 @@
+$TTL 300
+@       IN SOA  ns1.test.example. hostmaster.test.example. (
+                2026010101 ; serial (bumped by the NOTIFY test)
+                3600       ; refresh
+                600        ; retry
+                86400      ; expire
+                300 )      ; negative TTL
+        IN NS   ns1.test.example.
+ns1     IN A    172.28.53.10
+www     IN A    192.0.2.80
